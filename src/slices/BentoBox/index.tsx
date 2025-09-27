@@ -4,6 +4,7 @@ import { PrismicRichText, SliceComponentProps } from "@prismicio/react";
 import { Bounded } from "@/components/Bounded";
 import { PrismicNextImage } from "@prismicio/next";
 import clsx from "clsx";
+import { FadeIn } from "@/components/FadeIn";
 
 /**
  * Props for `BentoBox`.
@@ -19,15 +20,17 @@ const BentoBox: FC<BentoBoxProps> = ({ slice }) => {
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
     >
-      <h2 className="font-bold-slanted mb-8 scroll-pt-6 text-6xl uppercase md:text-8xl">
-        {slice.primary.heading}
-      </h2>
+      <FadeIn>
+        <h2 className="font-bold-slanted mb-8 scroll-pt-6 text-6xl uppercase md:text-8xl">
+          {slice.primary.heading}
+        </h2>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
-        {slice.primary.items.map((item) => (
-          <BentoBoxItem key={asText(item.text)} item={item} />
-        ))}
-      </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
+          {slice.primary.items.map((item) => (
+            <BentoBoxItem key={asText(item.text)} item={item} />
+          ))}
+        </div>
+      </FadeIn>
     </Bounded>
   );
 };
