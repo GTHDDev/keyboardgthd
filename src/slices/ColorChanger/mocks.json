@@ -1,0 +1,25 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"description": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Officia magna nostrud quis dolor sit ut aliqua. Ut aliquip ex exercitation duis excepteur veniam ad consectetur ad laboris duis culpa tempor."
+						}
+					}
+				]
+			},
+			"heading": {
+				"__TYPE__": "FieldContent",
+				"value": "numeral",
+				"type": "Text"
+			}
+		},
+		"items": []
+	}
+]

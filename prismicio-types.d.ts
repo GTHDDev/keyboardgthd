@@ -69,7 +69,10 @@ type ContentRelationshipFieldWithData<
   >;
 }[Exclude<TCustomType[number], string>["id"]];
 
-type HomepageDocumentDataSlicesSlice = BentoBoxSlice | HeroSlice;
+type HomepageDocumentDataSlicesSlice =
+  | ColorChangerSlice
+  | BentoBoxSlice
+  | HeroSlice;
 
 /**
  * Content for Homepage documents
@@ -178,12 +181,12 @@ export interface BentoBoxSliceDefaultPrimary {
   /**
    * Heading field in *BentoBox → Default → Primary*
    *
-   * - **Field Type**: Rich Text
+   * - **Field Type**: Text
    * - **Placeholder**: *None*
    * - **API ID Path**: bento_box.default.primary.heading
-   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   * - **Documentation**: https://prismic.io/docs/fields/text
    */
-  heading: prismic.RichTextField;
+  heading: prismic.KeyTextField;
 
   /**
    * Items field in *BentoBox → Default → Primary*
@@ -224,6 +227,61 @@ type BentoBoxSliceVariation = BentoBoxSliceDefault;
 export type BentoBoxSlice = prismic.SharedSlice<
   "bento_box",
   BentoBoxSliceVariation
+>;
+
+/**
+ * Primary content in *ColorChanger → Default → Primary*
+ */
+export interface ColorChangerSliceDefaultPrimary {
+  /**
+   * Heading field in *ColorChanger → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: color_changer.default.primary.heading
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  heading: prismic.KeyTextField;
+
+  /**
+   * Description field in *ColorChanger → Default → Primary*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: color_changer.default.primary.description
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  description: prismic.RichTextField;
+}
+
+/**
+ * Default variation for ColorChanger Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ColorChangerSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<ColorChangerSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *ColorChanger*
+ */
+type ColorChangerSliceVariation = ColorChangerSliceDefault;
+
+/**
+ * ColorChanger Shared Slice
+ *
+ * - **API ID**: `color_changer`
+ * - **Description**: ColorChanger
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ColorChangerSlice = prismic.SharedSlice<
+  "color_changer",
+  ColorChangerSliceVariation
 >;
 
 /**
@@ -318,6 +376,10 @@ declare module "@prismicio/client" {
       BentoBoxSliceDefaultPrimary,
       BentoBoxSliceVariation,
       BentoBoxSliceDefault,
+      ColorChangerSlice,
+      ColorChangerSliceDefaultPrimary,
+      ColorChangerSliceVariation,
+      ColorChangerSliceDefault,
       HeroSlice,
       HeroSliceDefaultPrimary,
       HeroSliceVariation,

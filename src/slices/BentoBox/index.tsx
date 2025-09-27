@@ -20,7 +20,7 @@ const BentoBox: FC<BentoBoxProps> = ({ slice }) => {
       data-slice-variation={slice.variation}
     >
       <h2 className="font-bold-slanted mb-8 scroll-pt-6 text-6xl uppercase md:text-8xl">
-        <PrismicRichText field={slice.primary.heading} />
+        {slice.primary.heading}
       </h2>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
