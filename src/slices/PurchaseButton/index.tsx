@@ -126,6 +126,7 @@ const PurchaseButton: FC<PurchaseButtonProps> = ({ slice }) => {
             >
               {isPressed ? (
                 <span className="flex items-center gap-4 md:gap-6">
+                  <LuLoader className="size-12 animate-spin text-gray-900 md:size-16" />
                   Loading...
                 </span>
               ) : (
